@@ -18,6 +18,11 @@
       box-sizing: border-box;
     }
 
+    /* Borde izquierdo único: AORI e IG-IN siempre al mismo nivel */
+    :root {
+      --edge: 3rem;
+    }
+
     html, body {
       height: 100%;
       overflow: hidden;
@@ -134,7 +139,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 0 clamp(2.5rem, 4vw, 5rem);
+      padding: 0 var(--edge);
     }
 
     .logo {
@@ -491,7 +496,7 @@
     .social-vertical {
       position: absolute;
       top: 50%;
-      left: 3rem;
+      left: var(--edge);
       transform: translateY(-50%);
       z-index: 10;
       display: flex;
