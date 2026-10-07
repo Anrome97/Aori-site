@@ -11,18 +11,18 @@
 }
 
 :root {
-  --color-primary: #1E1E1E;
-  --color-secondary: #F7F5F2;
-  --color-accent: #C45A3C;
-  --color-accent-hover: #A84A32;
-  --color-light: #F7F5F2;
-  --color-white: #F7F5F2;
-  --color-dark: #1E1E1E;
-  --color-gray: #8C8C8C;
+  --color-primary: #1A1A1A;
+  --color-secondary: #EDE9E3;
+  --color-accent: #A66A52;
+  --color-accent-hover: #8D5A46;
+  --color-light: #EDE9E3;
+  --color-white: #EDE9E3;
+  --color-dark: #1A1A1A;
+  --color-gray: #686A65;
   --color-gray-light: #b0b0b0;
-  --color-transition: #F7F5F2;
-  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --color-transition: #EDE9E3;
+  --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
   --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --transition-fast: all 0.2s ease;
 }
@@ -325,11 +325,11 @@ img {
 }
 
 /* Color variations for tiles */
-.project-tile.style1 { background: #1E1E1E; }
-.project-tile.style2 { background: #2a2a2a; }
+.project-tile.style1 { background: #1A1A1A; }
+.project-tile.style2 { background: #242424; }
 .project-tile.style3 { background: #3a3a3a; }
-.project-tile.style4 { background: #C45A3C; }
-.project-tile.style5 { background: #8C8C8C; }
+.project-tile.style4 { background: #A66A52; }
+.project-tile.style5 { background: #686A65; }
 .project-tile.style6 { background: #4a4a4a; }
 
 /* === PROJECT DETAIL (Kross Style) === */
@@ -401,7 +401,7 @@ img {
 }
 
 .detail-nav.scrolled {
-  background: rgba(247,245,242,0.95);
+  background: rgba(237,233,227,0.95);
   box-shadow: 0 2px 20px rgba(0,0,0,0.1);
   padding: 1rem 3rem;
 }
@@ -450,7 +450,7 @@ img {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(247,245,242,0.15);
+  background: rgba(237,233,227,0.15);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -458,7 +458,7 @@ img {
   color: var(--color-white);
   font-size: 1.2rem;
   transition: var(--transition-smooth);
-  border: 1px solid rgba(247,245,242,0.2);
+  border: 1px solid rgba(237,233,227,0.2);
 }
 
 .back-btn:hover {
@@ -642,15 +642,15 @@ img {
 }
 
 .bim-card {
-  background: rgba(247,245,242,0.05);
+  background: rgba(237,233,227,0.05);
   padding: 2rem;
   border-radius: 8px;
-  border: 1px solid rgba(247,245,242,0.1);
+  border: 1px solid rgba(237,233,227,0.1);
   transition: var(--transition-smooth);
 }
 
 .bim-card:hover {
-  background: rgba(247,245,242,0.1);
+  background: rgba(237,233,227,0.1);
   transform: translateY(-5px);
 }
 
@@ -789,7 +789,7 @@ img {
 .footer-bottom {
   text-align: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(247,245,242,0.1);
+  border-top: 1px solid rgba(237,233,227,0.1);
   font-size: 0.8rem;
   color: var(--color-gray);
 }
