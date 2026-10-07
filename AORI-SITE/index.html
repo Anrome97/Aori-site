@@ -171,6 +171,7 @@
       color: #EDE9E3;
       text-decoration: none;
       letter-spacing: 0.04em;
+      white-space: nowrap;
       transition: color 0.3s ease;
     }
 
@@ -537,6 +538,16 @@
 
       .social-vertical {
         display: none;
+      }
+    }
+
+    @media (max-width: 1150px) {
+      .top-nav-center {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
       }
     }
 
