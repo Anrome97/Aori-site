@@ -196,13 +196,15 @@
       background: #8D5A46;
     }
 
+    /* Barra de opciones: botón oculto en desktop (se conserva para móvil).
+       Para regresarla en desktop, volver display a flex. */
     .menu-toggle {
       width: 44px;
       height: 44px;
       background: transparent;
       border: 1px solid rgba(237,233,227,0.35);
       cursor: pointer;
-      display: flex;
+      display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
@@ -535,6 +537,10 @@
 
       .top-bar {
         padding: 1.25rem 1.5rem;
+      }
+
+      .menu-toggle {
+        display: flex;
       }
 
       .top-nav-center,
