@@ -18,9 +18,9 @@
       box-sizing: border-box;
     }
 
-    /* Borde izquierdo único: AORI e IG-IN siempre al mismo nivel */
+    /* Borde único: AORI e IG-IN al mismo nivel (AORI 1cm a la derecha) */
     :root {
-      --edge: 1rem;
+      --edge: 3.5rem;
     }
 
     html, body {
@@ -445,12 +445,13 @@
       transform: translateX(6px);
     }
 
-    /* Meta del proyecto destacado */
+    /* Meta del proyecto destacado (abajo a la derecha) */
     .project-meta {
       position: absolute;
       z-index: 5;
-      right: 7vw;
-      top: 46%;
+      right: var(--edge);
+      top: auto;
+      bottom: 2.75rem;
       text-align: right;
       text-decoration: none;
       transition: opacity 0.25s ease;
