@@ -238,6 +238,32 @@
       opacity: 1;
     }
 
+    /* === Motion grid (reveal + press) === */
+    .masonry-grid.motion .masonry-item {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .masonry-grid.motion .masonry-item.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .filter-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .masonry-item {
+        transition: none;
+      }
+
+      .masonry-grid.motion .masonry-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     .overlay .category {
       font-family: 'Manrope', sans-serif;
       font-size: 0.6rem;
@@ -744,9 +770,10 @@
       }
     });
 
-    // Filter functionality
+    // Filter functionality (con stagger + reduced-motion)
     const filterBtns = document.querySelectorAll('.filter-btn');
     const masonryItems = document.querySelectorAll('.masonry-item');
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', function() {
@@ -755,16 +782,29 @@
         this.classList.add('active');
 
         const filter = this.getAttribute('data-filter');
+        let shown = 0;
 
         masonryItems.forEach(item => {
           const category = item.getAttribute('data-category');
+          const show = (filter === 'all' || category === filter);
 
-          if (filter === 'all' || category === filter) {
+          if (reduceMotion) {
+            item.style.opacity = '';
+            item.style.transform = '';
+            item.style.display = show ? 'block' : 'none';
+            return;
+          }
+
+          if (show) {
+            const d = shown * 45;
+            shown++;
             item.style.display = 'block';
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
             setTimeout(() => {
               item.style.opacity = '1';
               item.style.transform = 'scale(1)';
-            }, 50);
+            }, 60 + d);
           } else {
             item.style.opacity = '0';
             item.style.transform = 'scale(0.95)';
@@ -775,6 +815,27 @@
         });
       });
     });
+
+    // Reveal escalonado del grid al entrar en pantalla
+    (function() {
+      const grid = document.getElementById('masonryGrid');
+      if (!grid) return;
+      const tiles = Array.prototype.slice.call(grid.querySelectorAll('.masonry-item'));
+      if (!tiles.length) return;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      grid.classList.add('motion');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          const i = tiles.indexOf(en.target);
+          en.target.style.transitionDelay = (i * 60) + 'ms';
+          en.target.classList.add('in');
+          setTimeout(() => { en.target.style.transitionDelay = ''; }, 500 + i * 60);
+        });
+      }, { threshold: 0.1 });
+      tiles.forEach(t => io.observe(t));
+    })();
   </script>
   <script>
     // Menú móvil hamburguesa
