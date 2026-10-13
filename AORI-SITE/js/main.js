@@ -21,6 +21,11 @@ function initPageTransitions() {
     var href = link.getAttribute('href');
     if (!href || href === '#' || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('javascript')) return;
 
+    // Solo transición en click primario sin modificadores (respeta Ctrl+click, rueda, pestaña nueva)
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // Sin transición si el usuario prefiere movimiento reducido
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     e.preventDefault();
     transition.classList.add('active');
 

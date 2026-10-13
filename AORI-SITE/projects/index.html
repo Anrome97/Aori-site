@@ -251,8 +251,15 @@
     .overlay h3 {
       font-family: 'Manrope', sans-serif;
       font-size: 1.2rem;
-      color: #1A1A1A;
+      color: #EDE9E3;
       font-weight: 400;
+    }
+
+    /* En táctil no hay hover: títulos siempre visibles */
+    @media (hover: none) {
+      .masonry-item .overlay {
+        opacity: 1;
+      }
     }
 
     /* Placeholder images */
@@ -459,7 +466,9 @@
       }
       
       .cta-btn {
-        display: none;
+        padding: 0.6rem 1rem;
+        font-size: 0.72rem;
+        white-space: nowrap;
       }
     }
     /* === Navegación responsive (móvil + tablet) === */
@@ -565,8 +574,6 @@
   <!-- Social Sidebar -->
   <div class="social-sidebar">
     <a href="https://www.instagram.com/aoriestudio/?hl=es" target="_blank" rel="noopener">IG</a>
-    <div class="divider"></div>
-    <a href="#">IN</a>
   </div>
 
   <!-- Top Bar -->
@@ -690,7 +697,7 @@
   <footer class="site-footer">
     <div class="footer-content">
       <div class="footer-brand">
-        <p>Diseñamos espacios donde cada elemento tiene un propósito y cada decisión aporta valor. A través de la arquitectura, la Metodología y la integración de información, transformamos ideas en entornos eficientes, funciónales y duraderos. Creemos que la arquitectura no se define por los objetos que contiene, sino por las relaciones que crea. Porque la verdadera arquitectura ocurre en el espacio entre las cosas.</p>
+        <p>Diseñamos espacios donde cada elemento tiene un propósito y cada decisión aporta valor. A través de la arquitectura, la Metodología y la integración de información, transformamos ideas en entornos eficientes, funcionales y duraderos. Creemos que la arquitectura no se define por los objetos que contiene, sino por las relaciones que crea. Porque la verdadera arquitectura ocurre en el espacio entre las cosas.</p>
       </div>
       <div class="footer-col footer-col-contact">
         <div class="footer-emails">
@@ -713,7 +720,6 @@
       <div class="footer-col">
         <ul>
           <li><a href="https://www.instagram.com/aoriestudio/?hl=es" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">LinkedIn</a></li>
         </ul>
       </div>
     </div>

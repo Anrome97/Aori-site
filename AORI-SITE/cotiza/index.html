@@ -282,6 +282,86 @@
       color: #2e7d32;
     }
 
+    /* Stepper: proyecto (paso 1) + contacto (paso 2) */
+    .form-step {
+      display: none;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    .step-progress {
+      margin-bottom: 1.5rem;
+    }
+
+    .sp-label {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #686A65;
+      margin-bottom: 0.6rem;
+    }
+
+    .sp-bar {
+      display: block;
+      height: 2px;
+      background: rgba(26,26,26,0.12);
+    }
+
+    .sp-fill {
+      display: block;
+      height: 100%;
+      width: 50%;
+      background: #A66A52;
+      transition: width 0.3s ease;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .step-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .step-next {
+      flex: 1;
+      background: #A66A52;
+      color: #EDE9E3;
+      border: none;
+    }
+
+    .step-next:hover {
+      background: #8D5A46;
+    }
+
+    .step-prev {
+      background: transparent;
+      color: #1A1A1A;
+      border: 1px solid rgba(26,26,26,0.3);
+    }
+
+    .step-prev:hover {
+      border-color: #1A1A1A;
+    }
+
+    .submit-btn[hidden],
+    .step-btn[hidden] {
+      display: none;
+    }
+
     /* Footer - Banner replicado de Proyectos */
     .site-footer {
       background: #1A1A1A;
@@ -528,7 +608,7 @@
         <li><a href="../sobre-nosotros/index.html">Nosotros</a></li>
         <li><a href="../projects/index.html">Proyectos</a></li>
         <li><a href="../metodologia/index.html">Metodología</a></li>
-        <li><a href="#" class="cta-btn">Cotiza tu proyecto</a></li>
+        <li><a href="index.html" class="cta-btn">Cotiza tu proyecto</a></li>
         <li><a href="../contacto/index.html">Contacto</a></li>
       </ul>
     </div>
@@ -537,8 +617,6 @@
   <!-- Social Sidebar -->
   <div class="social-sidebar">
     <a href="https://www.instagram.com/aoriestudio/?hl=es" target="_blank" rel="noopener">IG</a>
-    <div class="divider"></div>
-    <a href="#">IN</a>
   </div>
 
   <!-- Main Content -->
@@ -699,7 +777,7 @@
   <footer class="site-footer">
     <div class="footer-content">
       <div class="footer-brand">
-        <p>Diseñamos espacios donde cada elemento tiene un propósito y cada decisión aporta valor. A través de la arquitectura, la Metodología y la integración de información, transformamos ideas en entornos eficientes, funciónales y duraderos. Creemos que la arquitectura no se define por los objetos que contiene, sino por las relaciones que crea. Porque la verdadera arquitectura ocurre en el espacio entre las cosas.</p>
+        <p>Diseñamos espacios donde cada elemento tiene un propósito y cada decisión aporta valor. A través de la arquitectura, la Metodología y la integración de información, transformamos ideas en entornos eficientes, funcionales y duraderos. Creemos que la arquitectura no se define por los objetos que contiene, sino por las relaciones que crea. Porque la verdadera arquitectura ocurre en el espacio entre las cosas.</p>
       </div>
       <div class="footer-col footer-col-contact">
         <div class="footer-emails">
@@ -722,7 +800,6 @@
       <div class="footer-col">
         <ul>
           <li><a href="https://www.instagram.com/aoriestudio/?hl=es" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#">LinkedIn</a></li>
         </ul>
       </div>
     </div>
@@ -793,6 +870,118 @@
         topBar.classList.remove('scrolled');
       }
     });
+  </script>
+  <script>
+    // Stepper + a11y: divide cada formulario en Proyecto (1/2) y Contacto (2/2)
+    (function() {
+      // Tabs como tablist accesible
+      var tabsEl = document.querySelector('.tabs');
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.form-content'));
+      if (tabsEl) tabsEl.setAttribute('role', 'tablist');
+      tabBtns.forEach(function(b, i) {
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        if (panels[i]) {
+          if (!panels[i].id) panels[i].id = 'panel-' + i;
+          b.setAttribute('aria-controls', panels[i].id);
+          panels[i].setAttribute('role', 'tabpanel');
+        }
+      });
+
+      function goStep(form, n) {
+        var s1 = form.querySelector('.step-1');
+        var s2 = form.querySelector('.step-2');
+        if (!s1 || !s2) return;
+        s1.classList.toggle('active', n === 1);
+        s2.classList.toggle('active', n === 2);
+        var prev = form.querySelector('.step-prev');
+        var next = form.querySelector('.step-next');
+        var submit = form.querySelector('.submit-btn');
+        var label = form.querySelector('.sp-label');
+        var fill = form.querySelector('.sp-fill');
+        if (prev) prev.hidden = (n === 1);
+        if (next) next.hidden = (n === 2);
+        if (submit) submit.hidden = (n === 1);
+        if (label) label.textContent = (n === 1) ? 'Paso 1 de 2 — Tu proyecto' : 'Paso 2 de 2 — Tus datos';
+        if (fill) fill.style.width = (n === 1) ? '50%' : '100%';
+      }
+
+      function resetSteps() {
+        document.querySelectorAll('form[data-aori-form]').forEach(function(f) { goStep(f, 1); });
+      }
+
+      // Sincroniza aria-selected y reinicia pasos al cambiar de tab
+      if (typeof openTab === 'function') {
+        var _openTab = openTab;
+        openTab = function(evt, tabName) {
+          _openTab(evt, tabName);
+          tabBtns.forEach(function(b) {
+            b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+          });
+          resetSteps();
+        };
+      }
+
+      document.querySelectorAll('form[data-aori-form]').forEach(function(form) {
+        // ids únicos + autocomplete
+        form.querySelectorAll('.form-group').forEach(function(g) {
+          var field = g.querySelector('input, select, textarea');
+          var lab = g.querySelector('label');
+          if (!field) return;
+          if (!field.id) field.id = form.getAttribute('name') + '-' + (field.getAttribute('name') || 'campo');
+          if (lab) lab.setAttribute('for', field.id);
+          var nm = field.getAttribute('name');
+          if (nm === 'nombre') field.setAttribute('autocomplete', 'name');
+          if (nm === 'correo') field.setAttribute('autocomplete', 'email');
+          if (nm === 'whatsapp') { field.setAttribute('autocomplete', 'tel'); field.setAttribute('inputmode', 'tel'); }
+          if (nm === 'ubicacion') field.setAttribute('autocomplete', 'address-level2');
+        });
+
+        // Últimos 3 grupos (contacto) al paso 2, resto al paso 1
+        var groups = Array.prototype.slice.call(form.querySelectorAll('.form-group'));
+        if (groups.length < 5) return;
+        var submit = form.querySelector('.submit-btn');
+        var s1 = document.createElement('div');
+        s1.className = 'form-step step-1 active';
+        var s2 = document.createElement('div');
+        s2.className = 'form-step step-2';
+        groups.slice(0, -3).forEach(function(g) { s1.appendChild(g); });
+        groups.slice(-3).forEach(function(g) { s2.appendChild(g); });
+        form.insertBefore(s1, submit);
+        form.insertBefore(s2, submit);
+
+        var prog = document.createElement('div');
+        prog.className = 'step-progress';
+        prog.innerHTML = '<span class="sp-label">Paso 1 de 2 — Tu proyecto</span><span class="sp-bar" aria-hidden="true"><span class="sp-fill"></span></span>';
+        form.insertBefore(prog, s1);
+
+        var nav = document.createElement('div');
+        nav.className = 'step-nav';
+        nav.innerHTML = '<button type="button" class="step-btn step-prev" hidden>Atrás</button><button type="button" class="step-btn step-next">Continuar</button>';
+        form.insertBefore(nav, submit);
+
+        nav.querySelector('.step-next').addEventListener('click', function() {
+          var fields = s1.querySelectorAll('input, select, textarea');
+          for (var i = 0; i < fields.length; i++) {
+            if (!fields[i].checkValidity()) { fields[i].reportValidity(); return; }
+          }
+          goStep(form, 2);
+        });
+        nav.querySelector('.step-prev').addEventListener('click', function() { goStep(form, 1); });
+
+        // Enter en paso 1 avanza en vez de enviar incompleto
+        form.addEventListener('submit', function(ev) {
+          if (s1.classList.contains('active')) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            nav.querySelector('.step-next').click();
+          }
+        }, true);
+
+        goStep(form, 1);
+      });
+    })();
   </script>
   <script>
     // Menú móvil hamburguesa
