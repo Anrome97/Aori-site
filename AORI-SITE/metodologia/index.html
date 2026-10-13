@@ -346,6 +346,74 @@
       background: rgba(26,26,26,0.15);
     }
 
+    /* === Motion tira (reveal + progreso + hover) === */
+    .flow-progress {
+      height: 2px;
+      background: rgba(26,26,26,0.12);
+      margin: 0 4rem 2rem;
+    }
+
+    .flow-progress i {
+      display: block;
+      height: 100%;
+      background: #A66A52;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .flow-col {
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.55s ease-out;
+    }
+
+    .flow-scroll.motion .flow-col {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+
+    .flow-scroll.motion .flow-col.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .flow-scroll.motion .flow-col.in:hover {
+      transform: translateY(-4px);
+    }
+
+    .flow-img img {
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .flow-col:hover .flow-img img {
+      transform: scale(1.045);
+    }
+
+    .flow-num span,
+    .flow-num i {
+      transition: color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .flow-col.is-active .flow-num span {
+      color: #A66A52;
+    }
+
+    .flow-col.is-active .flow-num i {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-col,
+      .flow-img img,
+      .flow-num span,
+      .flow-num i {
+        transition: none;
+      }
+
+      .flow-scroll.motion .flow-col {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     /* Footer - Banner replicado de Proyectos */
     .site-footer {
       background: #1A1A1A;
@@ -453,6 +521,10 @@
       .flow-scroll {
         padding: 0 2rem 5rem;
       }
+
+      .flow-progress {
+        margin: 0 2rem 1.5rem;
+      }
     }
 
     @media (max-width: 768px) {
@@ -470,6 +542,10 @@
 
       .flow-scroll {
         padding: 0 1.5rem 4rem;
+      }
+
+      .flow-progress {
+        margin: 0 1.5rem 1.5rem;
       }
 
       .method-section {
@@ -630,6 +706,7 @@
 
   <!-- Flujo 7 pasos -->
   <div class="flow-scroll">
+    <div class="flow-progress" aria-hidden="true"><i></i></div>
     <div class="flow-strip">
       <div class="flow-col">
         <div class="flow-head">
@@ -803,6 +880,70 @@
         topBar.classList.remove('scrolled');
       }
     });
+  </script>
+  <script>
+    // Motion tira Metodología: reveal escalonado + progreso + paso activo
+    (function() {
+      var scroller = document.querySelector('.flow-scroll');
+      var strip = document.querySelector('.flow-strip');
+      if (!scroller || !strip) return;
+      var cards = Array.prototype.slice.call(strip.querySelectorAll('.flow-col'));
+      if (!cards.length) return;
+      var fill = document.querySelector('.flow-progress i');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setActive() {
+        var box = scroller.getBoundingClientRect();
+        var best = 0, bestArea = -1;
+        cards.forEach(function(card, i) {
+          var r = card.getBoundingClientRect();
+          var vis = Math.max(0, Math.min(r.right, box.right) - Math.max(r.left, box.left));
+          if (vis > bestArea) { bestArea = vis; best = i; }
+        });
+        cards.forEach(function(card, i) { card.classList.toggle('is-active', i === best); });
+      }
+
+      function setProgress() {
+        var max = scroller.scrollWidth - scroller.clientWidth;
+        var p = max > 0 ? (scroller.scrollLeft / max) : 1;
+        if (fill) fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+        setActive();
+      }
+
+      if (reduceMotion) {
+        setProgress();
+        return;
+      }
+
+      scroller.classList.add('motion');
+      function reveal(card, i) {
+        card.style.transitionDelay = (i * 70) + 'ms';
+        card.classList.add('in');
+        setTimeout(function() { card.style.transitionDelay = ''; }, 700 + i * 70);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(en) {
+            if (!en.isIntersecting) return;
+            io.unobserve(en.target);
+            reveal(en.target, cards.indexOf(en.target));
+          });
+        }, { threshold: 0.15 });
+        cards.forEach(function(card) { io.observe(card); });
+      } else {
+        cards.forEach(function(card, i) { reveal(card, i); });
+      }
+
+      var ticking = false;
+      scroller.addEventListener('scroll', function() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function() { setProgress(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', setProgress);
+      setProgress();
+    })();
   </script>
   <script>
     // Menú móvil hamburguesa
