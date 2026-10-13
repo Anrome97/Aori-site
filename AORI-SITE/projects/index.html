@@ -241,12 +241,16 @@
     /* === Motion grid (reveal + press) === */
     .masonry-grid.motion .masonry-item {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(38px) scale(0.97);
     }
 
     .masonry-grid.motion .masonry-item.in {
       opacity: 1;
       transform: none;
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-6px);
     }
 
     .filter-btn:active {
@@ -796,15 +800,16 @@
           }
 
           if (show) {
-            const d = shown * 45;
+            const d = shown * 70;
             shown++;
             item.style.display = 'block';
             item.style.opacity = '0';
-            item.style.transform = 'scale(0.95)';
+            item.style.transform = 'scale(0.92)';
             setTimeout(() => {
               item.style.opacity = '1';
               item.style.transform = 'scale(1)';
-            }, 60 + d);
+              setTimeout(() => { item.style.opacity = ''; item.style.transform = ''; }, 350);
+            }, 80 + d);
           } else {
             item.style.opacity = '0';
             item.style.transform = 'scale(0.95)';
@@ -829,9 +834,9 @@
           if (!en.isIntersecting) return;
           io.unobserve(en.target);
           const i = tiles.indexOf(en.target);
-          en.target.style.transitionDelay = (i * 60) + 'ms';
+          en.target.style.transitionDelay = (i * 110) + 'ms';
           en.target.classList.add('in');
-          setTimeout(() => { en.target.style.transitionDelay = ''; }, 500 + i * 60);
+          setTimeout(() => { en.target.style.transitionDelay = ''; }, 600 + i * 110);
         });
       }, { threshold: 0.1 });
       tiles.forEach(t => io.observe(t));
