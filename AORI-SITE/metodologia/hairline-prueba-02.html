@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AORI — Prueba Hairline 02 · Comparación</title>
+<style>
+  :root{--carbon:#1A1A1A;--stone:#686A65;--paper:#EDE9E3;--terra:#A66A52}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--carbon);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:48px 24px 72px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 12px;font-weight:600}
+  .sub{color:var(--stone);max-width:62ch;line-height:1.55;margin:0 0 36px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  figure{margin:0;background:#F7F4EE;border:1px solid #DDD6C8;padding:20px}
+  figure img,figure svg{display:block;width:100%;height:auto}
+  figcaption{display:flex;gap:12px;align-items:baseline;padding-top:16px}
+  .tag{font-size:20px;color:var(--terra);line-height:1}
+  figcaption b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  figcaption span{color:var(--stone);font-size:14px;line-height:1.5}
+  .notes{margin-top:28px;border-top:1px solid #CFC8B8;padding-top:20px;color:var(--stone);font-size:14px;line-height:1.6;max-width:78ch}
+  .notes b{color:var(--carbon)}
+  code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--carbon)}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Prueba visual · Metodología · Sin reemplazar originales</p>
+  <h1>02 — Conocemos tu espacio</h1>
+  <p class="sub">Comparación A/B de la misma escena. La B mantiene geometría, composición y contenido (muros, piso, vanos, wincha y líneas de medición) con trazo Hairline fino y uniforme, fondo transparente y grupos separados para una futura animación. Esta página es aislada: no modifica la sección de Metodología aprobada.</p>
+  <div class="grid">
+    <figure>
+      <img src="../images/metodologia/02-conocemos-tu-espacio.png" width="512" height="485" alt="A. Ilustración isométrica actual de la escena 02">
+      <figcaption><span class="tag">A</span><div><b>Actual</b><span>Isométrica original sobre fondo transparente, con volumen y sombreado.</span></div></figcaption>
+    </figure>
+    <figure>
+      <img src="../images/metodologia/hairline-02-conocemos-tu-espacio.svg" width="512" height="485" alt="B. Nueva interpretación Hairline de la escena 02">
+      <figcaption><span class="tag">B</span><div><b>Hairline — prototipo</b><span>SVG editable · trazo 1.5 / 1.1 · terracota solo en medición y wincha · sin degradados ni sombras.</span></div></figcaption>
+    </figure>
+  </div>
+  <p class="notes"><b>Para aprobar o corregir:</b> revisá espesor de línea, altura de muros, posición de la wincha y tamaño de las marcas de cota. El archivo B es <code>images/metodologia/hairline-02-conocemos-tu-espacio.svg</code> con grupos <code>#slab</code>, <code>#house-walls</code>, <code>#house-interior</code>, <code>#house-doorway</code>, <code>#tape-measure</code>, <code>#measurement-lines</code> y <code>#measurement-marks</code>. Nada se aplicó todavía a las escenas 01 y 03–06.</p>
+</main>
+</body>
+</html>
