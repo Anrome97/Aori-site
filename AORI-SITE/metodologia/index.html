@@ -656,6 +656,608 @@
         margin-top: 1rem;
       }
     }
+
+    /* Metodología: una línea de trabajo, seis escenas axonométricas */
+    body {
+      background: #EDE9E3;
+      color: #1A1A1A;
+    }
+
+    .methodology-main {
+      background: #EDE9E3;
+      padding: 10rem clamp(1.5rem, 2.4vw, 3rem) 4.5rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .method-timeline {
+      position: relative;
+      width: min(100%, 1880px);
+      margin-inline: auto;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      min-height: 760px;
+      list-style: none;
+      isolation: isolate;
+    }
+
+    .method-step {
+      position: relative;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) 1px minmax(0, 1fr);
+      min-width: 0;
+      min-height: 760px;
+    }
+
+    .method-step-copy {
+      z-index: 2;
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      width: 100%;
+      max-width: 292px;
+      padding: 0 clamp(0.3rem, 0.65vw, 0.65rem);
+    }
+
+    .step-number {
+      margin-bottom: 0.55rem;
+      color: #A66A52;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .method-step-copy h2 {
+      margin: 0 0 0.75rem;
+      color: #1A1A1A;
+      font-size: clamp(0.78rem, 1vw, 0.94rem);
+      font-weight: 600;
+      letter-spacing: 0.105em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .method-step-copy > p:not(.step-number) {
+      max-width: 28ch;
+      color: #686A65;
+      font-size: clamp(1rem, 1.1vw, 1.125rem);
+      font-weight: 400;
+      line-height: 1.43;
+      text-wrap: pretty;
+    }
+
+    .step-rule {
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      margin-top: 1rem;
+      background: #A66A52;
+      opacity: 0.75;
+    }
+
+    .method-scene {
+      z-index: 1;
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      justify-self: center;
+      width: min(calc(100% + 0.5rem), 220px);
+      max-width: 330px;
+      margin: 0 -0.5rem 1.05rem;
+      transform: perspective(900px) rotateX(calc(var(--scene-rx, 0deg) + var(--hover-rx, 0deg))) rotateY(calc(var(--scene-ry, 0deg) + var(--hover-ry, 0deg))) translate3d(calc(var(--scene-tx, 0px) + var(--hover-tx, 0px)), calc(var(--scene-ty, 0px) + var(--hover-ty, 0px)), 0);
+      transform-style: preserve-3d;
+      transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1), opacity 620ms cubic-bezier(0.23, 1, 0.32, 1);
+      will-change: auto;
+    }
+
+    .method-scene img {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform: translate3d(0, 0, 0) scale(1);
+      transform-origin: 50% 58%;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .step-stem {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 25%;
+      width: 0;
+      height: 25%;
+      border-left: 1px dotted rgba(104, 106, 101, 0.72);
+      pointer-events: none;
+    }
+
+    .timeline-point {
+      z-index: 3;
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: center;
+      align-self: center;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1A1A1A;
+    }
+
+    .method-step:nth-child(odd) .method-step-copy {
+      grid-row: 3;
+      padding-top: clamp(5rem, 10vh, 7rem);
+    }
+
+    .method-step:nth-child(odd) .method-scene {
+      grid-row: 1;
+    }
+
+    .method-step:nth-child(3) .method-step-copy,
+    .method-step:nth-child(5) .method-step-copy {
+      padding-top: 8.5rem;
+    }
+
+    .method-step:nth-child(3) .method-scene,
+    .method-step:nth-child(5) .method-scene {
+      grid-row: 3;
+      align-self: start;
+      margin-top: -4.5rem;
+      margin-bottom: 0;
+    }
+
+    .method-step:nth-child(odd) .step-stem {
+      top: 50%;
+      height: 13%;
+    }
+
+    .method-step:nth-child(even) .method-step-copy {
+      padding-bottom: 0;
+    }
+
+    .method-step:nth-child(even) .method-scene {
+      grid-row: 1;
+      align-self: end;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 1600px) {
+      .method-scene {
+        width: min(calc(100% + 0.5rem), 250px);
+      }
+    }
+
+    .method-timeline.is-enhanced .method-step-copy > * {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 560ms cubic-bezier(0.23, 1, 0.32, 1), transform 560ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .method-timeline.is-enhanced .method-step-copy > :nth-child(1) { transition-delay: 0ms; }
+    .method-timeline.is-enhanced .method-step-copy > :nth-child(2) { transition-delay: 70ms; }
+    .method-timeline.is-enhanced .method-step-copy > :nth-child(3) { transition-delay: 140ms; }
+    .method-timeline.is-enhanced .method-step-copy > :nth-child(4) { transition-delay: 210ms; }
+
+    .method-timeline.is-enhanced .method-step:not(.is-visible) .method-scene {
+      opacity: 0;
+      transform: perspective(900px) translateY(14px) scale(0.985);
+    }
+
+    .method-timeline.is-enhanced .method-step:not(.is-visible) .method-scene img {
+      transform: translate3d(0, 18px, 0) rotate(-1.2deg) scale(0.92);
+    }
+
+    .method-timeline.is-enhanced .method-step.is-visible .method-step-copy > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .method-timeline.is-enhanced .method-step.is-visible .method-scene {
+      opacity: 1;
+      transform: perspective(900px) rotateX(calc(var(--scene-rx, 0deg) + var(--hover-rx, 0deg))) rotateY(calc(var(--scene-ry, 0deg) + var(--hover-ry, 0deg))) translate3d(calc(var(--scene-tx, 0px) + var(--hover-tx, 0px)), calc(var(--scene-ty, 0px) + var(--hover-ty, 0px)), 0);
+    }
+
+    .method-timeline.is-enhanced .method-step.is-visible .method-scene img {
+      transform: translate3d(0, 0, 0) rotate(0) scale(1);
+      transition-delay: 90ms;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .method-scene:hover {
+        z-index: 4;
+        --hover-rx: -0.8deg;
+        --hover-ry: 1deg;
+        --hover-tx: 1.5px;
+        --hover-ty: -1.5px;
+      }
+
+      .method-scene:hover img,
+      .method-timeline.is-enhanced .method-step.is-visible .method-scene:hover img {
+        transform: translate3d(0, -5px, 10px) scale(1.035);
+        transition-delay: 0ms;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .methodology-main {
+        padding-inline: 1.5rem;
+      }
+
+      .timeline-list,
+      .method-step {
+        min-height: 720px;
+      }
+
+      .method-step-copy {
+        padding-inline: 0.4rem;
+      }
+
+      .method-step-copy h2 {
+        font-size: 0.78rem;
+        letter-spacing: 0.075em;
+      }
+
+      .method-step-copy > p:not(.step-number) {
+        font-size: 1rem;
+      }
+
+      .method-scene {
+        width: calc(100% + 1rem);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .methodology-main {
+        padding: 8.25rem 1.25rem 3.5rem;
+      }
+
+      .timeline-list {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding-left: 1.5rem;
+      }
+
+      .method-step,
+      .method-step:nth-child(odd) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+        grid-template-rows: minmax(0, auto);
+        align-items: center;
+        min-height: 0;
+        padding: 2.5rem 0 2.75rem;
+        column-gap: 0.75rem;
+      }
+
+      .method-step-copy,
+      .method-step:nth-child(odd) .method-step-copy,
+      .method-step:nth-child(even) .method-step-copy {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        max-width: none;
+        padding: 0;
+      }
+
+      .method-scene,
+      .method-step:nth-child(odd) .method-scene,
+      .method-step:nth-child(even) .method-scene {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        justify-self: end;
+        width: min(100%, 280px);
+        margin: 0;
+      }
+
+      .method-step:nth-child(even) .method-step-copy {
+        grid-column: 2;
+      }
+
+      .method-step:nth-child(even) .method-scene {
+        grid-column: 1;
+        justify-self: start;
+      }
+
+      .method-step-copy h2 {
+        margin-bottom: 0.65rem;
+        font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+        letter-spacing: 0.075em;
+      }
+
+      .method-step-copy > p:not(.step-number) {
+        font-size: clamp(0.95rem, 2.3vw, 1rem);
+      }
+
+      .step-number {
+        font-size: 1.625rem;
+      }
+
+      .step-stem {
+        display: none;
+      }
+
+      .timeline-point {
+        position: absolute;
+        top: 3.15rem;
+        left: -1.5rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .methodology-main {
+        padding: 7.25rem 1.15rem 3rem;
+      }
+
+      .timeline-list {
+        padding-left: 1.25rem;
+      }
+
+      .method-step,
+      .method-step:nth-child(odd) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.75rem;
+        padding-block: 2.25rem;
+      }
+
+      .method-step-copy,
+      .method-step:nth-child(odd) .method-step-copy,
+      .method-step:nth-child(even) .method-step-copy {
+        grid-column: 1;
+        grid-row: 2;
+        max-width: 34rem;
+        padding-inline: 0.4rem 0.75rem;
+      }
+
+      .method-scene,
+      .method-step:nth-child(odd) .method-scene,
+      .method-step:nth-child(even) .method-scene {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+        width: min(74vw, 300px);
+      }
+
+      .method-step:nth-child(even) .method-step-copy {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        padding-top: 0.35rem;
+      }
+
+      .method-step:nth-child(even) .method-scene {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+      }
+
+      .method-step-copy h2 {
+        font-size: 0.9rem;
+        letter-spacing: 0.09em;
+      }
+
+      .method-step-copy > p:not(.step-number) {
+        max-width: 40ch;
+        font-size: 1rem;
+        line-height: 1.48;
+      }
+
+      .timeline-point {
+        top: 2.9rem;
+        left: -1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .method-scene,
+      .method-scene img,
+      .method-timeline.is-enhanced .method-step-copy > *,
+      .method-timeline.is-enhanced .method-step:not(.is-visible) .method-scene {
+        transition: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    /* ============ Recorrido segmentado con huellas ============ */
+    .rail {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 80px;
+      margin-top: -40px;
+      overflow: visible;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .rail .rail-line {
+      fill: none;
+      stroke: #A66A52;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-dasharray: 5 7;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .rail .rail-mask {
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 16;
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+
+    .rail .rail-tip {
+      fill: #A66A52;
+    }
+
+    .method-timeline.is-enhanced .rail .rail-mask {
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .method-timeline.is-enhanced .rail .rail-mask.is-drawn {
+      stroke-dashoffset: 0;
+    }
+
+    .method-timeline.is-enhanced .rail .rail-tip {
+      opacity: 0;
+      transition: opacity 0.4s ease 0.9s;
+    }
+
+    .method-timeline.is-enhanced .rail .rail-tip.is-drawn {
+      opacity: 1;
+    }
+
+    .foot-pair {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .foot-pair i {
+      display: block;
+      width: 6px;
+      height: 10px;
+      border-radius: 50% 50% 45% 45%;
+      background: #A66A52;
+      opacity: 0.55;
+    }
+
+    .foot-pair i:nth-child(2) {
+      margin-top: 8px;
+    }
+
+    .method-timeline.is-enhanced .foot-pair {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .method-timeline.is-enhanced .foot-pair.is-on {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .timeline-point {
+      transition: background-color 0.4s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .method-timeline.is-enhanced .timeline-point {
+      background: #A7A39B;
+    }
+
+    .method-timeline.is-enhanced .timeline-point.is-on {
+      background: #A66A52;
+      transform: scale(1.4);
+    }
+
+    .step-track,
+    .track-tip {
+      display: none;
+    }
+
+    .method-timeline.is-enhanced .step-track {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .method-timeline.is-enhanced .method-step.is-visible .step-track {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .method-timeline.is-enhanced .track-tip {
+      opacity: 0;
+      transition: opacity 0.4s ease 0.9s;
+    }
+
+    .method-timeline.is-enhanced .method-step.is-visible .track-tip {
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .rail,
+      .foot-pair,
+      .step-stem {
+        display: none;
+      }
+
+      .timeline-point {
+        position: absolute;
+        top: 3.15rem;
+        left: -1.5rem;
+        grid-row: auto;
+        grid-column: auto;
+        justify-self: auto;
+        align-self: auto;
+      }
+
+      .step-track {
+        display: block;
+        position: absolute;
+        z-index: 0;
+        top: 3.15rem;
+        bottom: -3.15rem;
+        left: calc(-1.5rem + 3.5px);
+        width: 0;
+        border-left: 1px dashed #A66A52;
+      }
+
+      .track-tip {
+        display: block;
+        position: absolute;
+        top: calc(100% + 0.25rem);
+        left: calc(-1.5rem + 4px);
+        width: 0;
+        height: 0;
+        transform: translateX(-50%);
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 9px solid #A66A52;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .timeline-point {
+        top: 2.9rem;
+        left: -1.25rem;
+      }
+
+      .step-track {
+        top: 2.9rem;
+        bottom: -2.9rem;
+        left: calc(-1.25rem + 3.5px);
+      }
+
+      .track-tip {
+        left: calc(-1.25rem + 4px);
+      }
+    }
   </style>
 </head>
 <body>
@@ -678,157 +1280,121 @@
     </div>
   </nav>
 
-  <!-- Social Sidebar -->
-  <div class="social-sidebar">
-    <a href="https://www.instagram.com/aoriestudio/?hl=es" target="_blank" rel="noopener">IG</a>
-    <div class="divider"></div>
-    <a href="#">IN</a>
-  </div>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <h1>Metodología</h1>
-    </div>
-  </section>
-
-  <!-- Intro -->
-  <section class="method-section">
-    <div class="method-grid">
-      <div class="section-label">Cómo trabajamos</div>
-      <div class="method-text">
-        <p>Integramos diseño arquitectónico y metodología BIM en un solo flujo de trabajo. Cada proyecto se modela, coordina y documenta con información precisa desde el concepto hasta la obra.</p>
-        <p>Esto nos permite reducir errores, optimizar costos y tomar decisiones con datos claros en cada etapa.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Flujo 7 pasos -->
-  <div class="flow-scroll">
-    <div class="flow-progress" aria-hidden="true"><i></i></div>
-    <div class="flow-strip">
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>01</span><i></i></div>
-          <h3>Diálogo</h3>
-          <p class="flow-tag">Entender antes de diseñar.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/01_dialogo.jpg" alt="Diálogo - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Reunión inicial</li>
-          <li>Escucha activa</li>
-          <li>Análisis del contexto</li>
-          <li>Identificación de necesidades</li>
-        </ul>
-        <div class="flow-foot"><span>01</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>02</span><i></i></div>
-          <h3>Objetivos</h3>
-          <p class="flow-tag">Definir con claridad el propósito.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/02_objetivos.jpg" alt="Objetivos - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Definición de objetivos</li>
-          <li>Alcance del proyecto</li>
-          <li>Viabilidad técnica</li>
-          <li>Estrategia de desarrollo</li>
-        </ul>
-        <div class="flow-foot"><span>02</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>03</span><i></i></div>
-          <h3>Diseño</h3>
-          <p class="flow-tag">Explorar posibilidades con base en información.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/03_diseno.jpg" alt="Diseño - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Concepto arquitectónico</li>
-          <li>Desarrollo de propuestas</li>
-          <li>Iteración y validación</li>
-          <li>Definición de materialidad</li>
-        </ul>
-        <div class="flow-foot"><span>03</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>04</span><i></i></div>
-          <h3>Construcción virtual</h3>
-          <p class="flow-tag">Coordinar antes de construir.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/04_construccion_virtual.jpg" alt="Construcción virtual - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Modelado BIM multidisciplinario</li>
-          <li>Coordinación de especialidades</li>
-          <li>Detección de interferencias</li>
-          <li>Simulaciones (4D / 5D)</li>
-        </ul>
-        <div class="flow-foot"><span>04</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>05</span><i></i></div>
-          <h3>Documentación</h3>
-          <p class="flow-tag">Precisar para ejecutar.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/05_documentacion.jpg" alt="Documentación - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Planos y especificaciones</li>
-          <li>Metrados y presupuestos</li>
-          <li>Expediente técnico</li>
-          <li>Documentación para obra</li>
-        </ul>
-        <div class="flow-foot"><span>05</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>06</span><i></i></div>
-          <h3>Construcción</h3>
-          <p class="flow-tag">Construir con información.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/06_construccion.jpg" alt="Construcción - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Acompañamiento técnico</li>
-          <li>Gestión de la información</li>
-          <li>Resolución de consultas</li>
-          <li>Control de calidad</li>
-        </ul>
-        <div class="flow-foot"><span>06</span><i></i></div>
-      </div>
-      <div class="flow-col">
-        <div class="flow-head">
-          <div class="flow-num"><span>07</span><i></i></div>
-          <h3>Entrega</h3>
-          <p class="flow-tag">Conocimiento para el futuro.</p>
-        </div>
-        <div class="flow-img">
-          <img src="../images/07_entrega.jpg" alt="Entrega - AORI">
-        </div>
-        <ul class="flow-list">
-          <li>Entrega de proyecto</li>
-          <li>Modelos as-built</li>
-          <li>Manuales de operación</li>
-          <li>Transferencia de conocimiento</li>
-        </ul>
-        <div class="flow-foot"><span>07</span><i></i></div>
-      </div>
-    </div>
-  </div>
+  <main class="methodology-main" id="contenido">
+    <h1 class="visually-hidden">Metodología de Arquitectura e Interiores</h1>
+    <section class="method-timeline" aria-label="Seis hitos de nuestro proceso">
+      <svg class="rail" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="rail-m0" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M100 40C180 80 220 80 300 40"/></mask>
+          <mask id="rail-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M300 40C380 0 420 0 500 40"/></mask>
+          <mask id="rail-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M500 40C580 80 620 80 700 40"/></mask>
+          <mask id="rail-m3" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M700 40C780 0 820 0 900 40"/></mask>
+          <mask id="rail-m4" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M900 40C980 80 1020 80 1100 40"/></mask>
+          <mask id="rail-m5" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80"><path class="rail-mask" pathLength="1" d="M1100 40H1158"/></mask>
+        </defs>
+        <path class="rail-line" d="M100 40C180 80 220 80 300 40" mask="url(#rail-m0)"/>
+        <path class="rail-line" d="M300 40C380 0 420 0 500 40" mask="url(#rail-m1)"/>
+        <path class="rail-line" d="M500 40C580 80 620 80 700 40" mask="url(#rail-m2)"/>
+        <path class="rail-line" d="M700 40C780 0 820 0 900 40" mask="url(#rail-m3)"/>
+        <path class="rail-line" d="M900 40C980 80 1020 80 1100 40" mask="url(#rail-m4)"/>
+        <path class="rail-line" d="M1100 40H1158" mask="url(#rail-m5)"/>
+        <path class="rail-tip" d="M1156 33L1172 40L1156 47Z"/>
+      </svg>
+      <span class="foot-pair" style="left: 16.667%; top: calc(50% + 30px);" aria-hidden="true"><i></i><i></i></span>
+      <span class="foot-pair" style="left: 33.333%; top: calc(50% - 30px);" aria-hidden="true"><i></i><i></i></span>
+      <span class="foot-pair" style="left: 50%; top: calc(50% + 30px);" aria-hidden="true"><i></i><i></i></span>
+      <span class="foot-pair" style="left: 66.667%; top: calc(50% - 30px);" aria-hidden="true"><i></i><i></i></span>
+      <span class="foot-pair" style="left: 83.333%; top: calc(50% + 30px);" aria-hidden="true"><i></i><i></i></span>
+      <span class="foot-pair" style="left: 94.08%; top: 50%;" aria-hidden="true"><i></i><i></i></span>
+      <ol class="timeline-list">
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">01</p>
+            <h2>Te conocemos.</h2>
+            <p>Conversamos sobre tu forma de vivir, tus necesidades y tus ideas.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/01-te-conocemos.png" alt="Tres personas conversan alrededor de una mesa, junto a una planta, una lámina de presentación y una burbuja de diálogo." width="512" height="504" decoding="async" loading="eager" fetchpriority="high">
+          </figure>
+        </li>
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">02</p>
+            <h2>Conocemos tu espacio.</h2>
+            <p>Visitamos el lugar, tomamos medidas y analizamos sus posibilidades.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/02-conocemos-tu-espacio.png" alt="Volumen arquitectónico blanco medido con una cinta métrica terracota y líneas de cota." width="512" height="485" decoding="async" loading="lazy">
+          </figure>
+        </li>
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">03</p>
+            <h2>Dibujamos las ideas.</h2>
+            <p>Creamos las primeras propuestas y las revisamos juntos.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/03-dibujamos-las-ideas.png" alt="Un lápiz traza el plano de distribución junto a dos volúmenes de maqueta." width="492" height="487" decoding="async" loading="lazy">
+          </figure>
+        </li>
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">04</p>
+            <h2>Aprobamos el diseño.</h2>
+            <p>Afinamos la propuesta hasta que estés listo para aprobar la idea final.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/04-aprobamos-el-diseno.png" alt="Pequeña vivienda de muros marfil y cubierta terracota junto a un check de aprobación." width="512" height="512" decoding="async" loading="lazy">
+          </figure>
+        </li>
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">05</p>
+            <h2>Coordinamos cada detalle.</h2>
+            <p>Desarrollamos arquitectura y especialidades con metodología BIM para que todo encaje.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/05-coordinamos-cada-detalle.png" alt="Estructura axonométrica con pilares, vigas, forjados, instalaciones y cubierta por niveles." width="512" height="512" decoding="async" loading="lazy">
+          </figure>
+        </li>
+        <li class="method-step">
+          <div class="method-step-copy">
+            <p class="step-number">06</p>
+            <h2>Lo hacemos realidad.</h2>
+            <p>Llevamos el proyecto a la construcción y te acompañamos en su ejecución.</p>
+            <span class="step-rule" aria-hidden="true"></span>
+          </div>
+          <span class="step-stem" aria-hidden="true"></span>
+          <span class="timeline-point" aria-hidden="true"></span>
+          <span class="step-track" aria-hidden="true"></span>
+          <figure class="method-scene">
+            <img src="../images/metodologia/06-lo-hacemos-realidad.png" alt="Persona con casco trabaja junto a un muro terracota, un andamio, bloques apilados y un árbol en maceta." width="494" height="512" decoding="async" loading="lazy">
+          </figure>
+          <span class="track-tip" aria-hidden="true"></span>
+        </li>
+      </ol>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -882,67 +1448,97 @@
     });
   </script>
   <script>
-    // Motion tira Metodología: reveal escalonado + progreso + paso activo
+    // Aparición por hito y perspectiva leve únicamente en dispositivos con puntero fino.
     (function() {
-      var scroller = document.querySelector('.flow-scroll');
-      var strip = document.querySelector('.flow-strip');
-      if (!scroller || !strip) return;
-      var cards = Array.prototype.slice.call(strip.querySelectorAll('.flow-col'));
-      if (!cards.length) return;
-      var fill = document.querySelector('.flow-progress i');
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timeline = document.querySelector('.method-timeline');
+      if (!timeline) return;
 
-      function setActive() {
-        var box = scroller.getBoundingClientRect();
-        var best = 0, bestArea = -1;
-        cards.forEach(function(card, i) {
-          var r = card.getBoundingClientRect();
-          var vis = Math.max(0, Math.min(r.right, box.right) - Math.max(r.left, box.left));
-          if (vis > bestArea) { bestArea = vis; best = i; }
-        });
-        cards.forEach(function(card, i) { card.classList.toggle('is-active', i === best); });
+      var steps = Array.prototype.slice.call(timeline.querySelectorAll('.method-step'));
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var masks = timeline.querySelectorAll('.rail-mask');
+      var tip = timeline.querySelector('.rail-tip');
+      var points = timeline.querySelectorAll('.timeline-point');
+      var feet = timeline.querySelectorAll('.foot-pair');
+
+      var revealed = [];
+
+      // Revela un hito con su tramo, nodo y huellas. delay escalona las etapas que llegan a la vez.
+      function revealStage(index, delay) {
+        if (revealed[index]) return;
+        revealed[index] = true;
+        var ms = delay + 'ms';
+        steps[index].classList.add('is-visible');
+        if (points[index]) { points[index].style.transitionDelay = ms; points[index].classList.add('is-on'); }
+        if (feet[index]) { feet[index].style.transitionDelay = ms; feet[index].classList.add('is-on'); }
+        if (masks[index]) { masks[index].style.transitionDelay = ms; masks[index].classList.add('is-drawn'); }
+        if (index === steps.length - 1 && tip) { tip.style.transitionDelay = ms; tip.classList.add('is-drawn'); }
       }
 
-      function setProgress() {
-        var max = scroller.scrollWidth - scroller.clientWidth;
-        var p = max > 0 ? (scroller.scrollLeft / max) : 1;
-        if (fill) fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-        setActive();
+      // Si el usuario llega a un hito, se revelan también los anteriores, en orden 01 → 06.
+      function revealUpTo(maxIndex) {
+        var batch = 0;
+        for (var i = 0; i <= maxIndex; i++) {
+          if (revealed[i]) continue;
+          revealStage(i, batch * 160);
+          batch++;
+        }
       }
 
-      if (reduceMotion) {
-        setProgress();
-        return;
-      }
-
-      scroller.classList.add('motion');
-      function reveal(card, i) {
-        card.style.transitionDelay = (i * 70) + 'ms';
-        card.classList.add('in');
-        setTimeout(function() { card.style.transitionDelay = ''; }, 700 + i * 70);
-      }
-
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries) {
-          entries.forEach(function(en) {
-            if (!en.isIntersecting) return;
-            io.unobserve(en.target);
-            reveal(en.target, cards.indexOf(en.target));
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        timeline.classList.add('is-enhanced');
+        var revealObserver = new IntersectionObserver(function(entries) {
+          var maxIndex = -1;
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) maxIndex = Math.max(maxIndex, steps.indexOf(entry.target));
           });
-        }, { threshold: 0.15 });
-        cards.forEach(function(card) { io.observe(card); });
+          if (maxIndex < 0) return;
+          revealUpTo(maxIndex);
+          steps.forEach(function(step, i) { if (i <= maxIndex) revealObserver.unobserve(step); });
+        }, { threshold: 0.14, rootMargin: '0px 0px -5% 0px' });
+
+        steps.forEach(function(step) { revealObserver.observe(step); });
       } else {
-        cards.forEach(function(card, i) { reveal(card, i); });
+        steps.forEach(function(step) { step.classList.add('is-visible'); });
       }
 
-      var ticking = false;
-      scroller.addEventListener('scroll', function() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function() { setProgress(); ticking = false; });
-      }, { passive: true });
-      window.addEventListener('resize', setProgress);
-      setProgress();
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!finePointer || reducedMotion) return;
+
+      timeline.querySelectorAll('.method-scene').forEach(function(scene) {
+        var frame = 0;
+        var pendingEvent = null;
+
+        scene.addEventListener('pointermove', function(event) {
+          if (event.pointerType === 'touch') return;
+          pendingEvent = event;
+          if (frame) return;
+
+          frame = window.requestAnimationFrame(function() {
+            frame = 0;
+            if (!pendingEvent) return;
+            var bounds = scene.getBoundingClientRect();
+            var x = (pendingEvent.clientX - bounds.left) / bounds.width * 2 - 1;
+            var y = (pendingEvent.clientY - bounds.top) / bounds.height * 2 - 1;
+            x = Math.max(-1, Math.min(1, x));
+            y = Math.max(-1, Math.min(1, y));
+            scene.style.setProperty('--scene-rx', (-y * 2.2).toFixed(2) + 'deg');
+            scene.style.setProperty('--scene-ry', (x * 2.2).toFixed(2) + 'deg');
+            scene.style.setProperty('--scene-tx', (x * 3.5).toFixed(2) + 'px');
+            scene.style.setProperty('--scene-ty', (y * -3.5).toFixed(2) + 'px');
+          });
+        }, { passive: true });
+
+        scene.addEventListener('pointerleave', function() {
+          pendingEvent = null;
+          if (frame) window.cancelAnimationFrame(frame);
+          frame = 0;
+          scene.style.setProperty('--scene-rx', '0deg');
+          scene.style.setProperty('--scene-ry', '0deg');
+          scene.style.setProperty('--scene-tx', '0px');
+          scene.style.setProperty('--scene-ty', '0px');
+        }, { passive: true });
+      });
     })();
   </script>
   <script>
